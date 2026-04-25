@@ -1,0 +1,239 @@
+<div class="app-container min-vh-100 bg-gradient-primary">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand navbar-dark shadow-sm" style="background: #000 !important;">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="#">
+        <i class="bi bi-house-heart-fill me-2"></i>APIFamilia
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <div class="g-signin2" data-onsuccess="onSignIn" data-theme="dark" data-width="200" data-height="50" data-longtitle="true"></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <!-- Sección Principal -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="text-center mb-4">
+          <div class="mb-4">
+            <i class="bi bi-house-heart-fill text-primary" style="font-size: 4rem;"></i>
+          </div>
+          <h1 class="display-4 fw-bold text-primary">Mi Familia</h1>
+          <p class="text-muted fs-5"></p>
+          <div class="mt-4">
+            <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2 rounded-pill">
+              <i class="bi bi-shield-check me-1"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón para mostrar familia -->
+    <div *ngIf="!showFamilyList" class="row justify-content-center mb-5">
+      <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+          <div class="card-header bg-gradient-primary text-white text-center py-4">
+            <i class="bi bi-people-fill fs-1 mb-3"></i>
+            <h3 class="card-title mb-0 fw-bold">Consultar Familiares</h3>
+          </div>
+          <div class="card-body text-center py-5 bg-light">
+            <p class="card-text text-muted mb-4 fs-5">Visualiza la información de tus familiares almacenada en la base de datos de forma segura</p>
+            <button class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-sm" (click)="verFamilia()">
+              <i class="bi bi-eye me-2"></i>
+              <span>Mostrar Familia</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista de Familiares -->
+    <div *ngIf="showFamilyList" class="row">
+      <div class="col-12">
+        <div class="mb-4 d-flex justify-content-between align-items-center">
+          <div>
+            <h2 class="text-primary fw-bold mb-1">
+              <i class="bi bi-people me-2"></i>
+              Lista de Familiares
+            </h2>
+            <p class="text-muted mb-0"></p>
+          </div>
+          <div class="text-end">
+            <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill shadow-sm">
+              <i class="bi bi-person-lines-fill me-1"></i>
+              Total: {{ integrantes.length }}
+            </span>
+          </div>
+        </div>
+
+        <div *ngIf="integrantes.length <= 3" class="row g-4">
+          <!-- Vista de tarjetas para pocos familiares -->
+          <div class="col-md-6 col-lg-4" *ngFor="let i of integrantes">
+            <div class="card shadow-lg border-0 h-100 rounded-4 overflow-hidden hover-lift">
+              <div class="card-header bg-gradient-primary text-white position-relative">
+                <div class="d-flex align-items-center">
+                  <div class="me-3">
+                    <div class="avatar-circle bg-white text-primary d-flex align-items-center justify-content-center rounded-circle" style="width: 50px; height: 50px;">
+                      <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h5 class="card-title mb-0 fw-bold">{{ i.nombre }} {{ i.apellido }}</h5>
+                    <small class="text-white-50">
+                      <i class="bi bi-gender-{{ i.sexo === 'Masculino' ? 'male' : 'female' }} me-1"></i>
+                      {{ i.sexo }}
+                    </small>
+                  </div>
+                </div>
+                <div class="position-absolute top-0 end-0 m-3">
+                  <span class="badge bg-light text-primary rounded-pill px-2 py-1">
+                    <i class="bi bi-link-45deg me-1"></i>{{ i.parentesco }}
+                  </span>
+                </div>
+              </div>
+              <div class="card-body bg-light">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-calendar-event text-primary me-3 fs-5"></i>
+                      <div>
+                        <label class="form-label fw-bold text-muted mb-0 small">Fecha de Nacimiento</label>
+                        <p class="mb-0">{{ i.fechaNacimiento || 'No especificada' }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-telephone text-success me-3 fs-5"></i>
+                      <div>
+                        <label class="form-label fw-bold text-muted mb-0 small">Teléfono</label>
+                        <p class="mb-0">{{ i.telefono || 'No especificado' }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-geo-alt text-info me-3 fs-5"></i>
+                      <div>
+                        <label class="form-label fw-bold text-muted mb-0 small">Dirección</label>
+                        <p class="mb-0">{{ i.direccion || 'No especificada' }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-flag text-warning me-3 fs-5"></i>
+                      <div>
+                        <label class="form-label fw-bold text-muted mb-0 small">Nacionalidad</label>
+                        <p class="mb-0">{{ i.nacionalidad || 'No especificada' }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="integrantes.length > 3" class="col-12">
+          <!-- Vista de tabla para muchos familiares -->
+          <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-gradient-primary text-white py-3">
+              <h5 class="mb-0 fw-bold">
+                <i class="bi bi-table me-2"></i>
+                Vista Detallada de Familiares
+              </h5>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="table-primary">
+                    <tr>
+                      <th class="border-0 fw-bold">
+                        <i class="bi bi-person me-2"></i>Nombre
+                      </th>
+                      <th class="border-0 fw-bold">
+                        <i class="bi bi-diagram-3 me-2"></i>Parentesco
+                      </th>
+                      <th class="border-0 fw-bold">
+                        <i class="bi bi-gender-ambiguous me-2"></i>Sexo
+                      </th>
+                      <th class="border-0 fw-bold">
+                        <i class="bi bi-calendar me-2"></i>Nacimiento
+                      </th>
+                      <th class="border-0 fw-bold">
+                        <i class="bi bi-telephone me-2"></i>Teléfono
+                      </th>
+                      <th class="border-0 fw-bold">
+                        <i class="bi bi-geo-alt me-2"></i>Dirección
+                      </th>
+                      <th class="border-0 fw-bold">
+                        <i class="bi bi-flag me-2"></i>Nacionalidad
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let i of integrantes" class="align-middle">
+                      <td class="fw-bold">
+                        <div class="d-flex align-items-center">
+                          <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 35px; height: 35px;">
+                            <i class="bi bi-person-fill fs-6"></i>
+                          </div>
+                          {{ i.nombre }} {{ i.apellido }}
+                        </div>
+                      </td>
+                      <td>
+                        <span class="badge bg-info rounded-pill px-3 py-2">
+                          <i class="bi bi-link-45deg me-1"></i>{{ i.parentesco }}
+                        </span>
+                      </td>
+                      <td>
+                        <span class="badge rounded-pill px-3 py-2" [ngClass]="i.sexo === 'Masculino' ? 'bg-primary' : 'bg-secondary'">
+                          <i class="bi bi-gender-{{ i.sexo === 'Masculino' ? 'male' : 'female' }} me-1"></i>
+                          {{ i.sexo }}
+                        </span>
+                      </td>
+                      <td>
+                        <i class="bi bi-calendar-event text-muted me-2"></i>
+                        {{ i.fechaNacimiento || '-' }}
+                      </td>
+                      <td>
+                        <i class="bi bi-telephone text-success me-2"></i>
+                        {{ i.telefono || '-' }}
+                      </td>
+                      <td>
+                        <i class="bi bi-geo-alt text-info me-2"></i>
+                        {{ i.direccion || '-' }}
+                      </td>
+                      <td>
+                        <i class="bi bi-flag text-warning me-2"></i>
+                        {{ i.nacionalidad || '-' }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="integrantes.length === 0 && showFamilyList" class="alert alert-info text-center border-0 shadow-sm rounded-4" role="alert">
+        <div class="py-4">
+          <i class="bi bi-info-circle fs-1 text-info mb-3"></i>
+          <h4 class="alert-heading fw-bold">Sin registros</h4>
+          <p class="mb-0 fs-5">No hay familiares registrados aún en el sistema</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
